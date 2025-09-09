@@ -1,0 +1,83 @@
+-- LocalScript trong StarterGui
+local player = game.Players.LocalPlayer
+local UserInputService = game:GetService("UserInputService")
+
+-- Tạo GUI chính
+local gui = Instance.new("ScreenGui")
+gui.Parent = player.PlayerGui
+
+-- Frame chính (menu)
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0, 300, 0, 400)
+frame.Position = UDim2.new(0.5, -150, 0.5, -200)
+frame.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+frame.BackgroundTransparency = 0.1
+frame.BorderSizePixel = 0
+frame.Visible = false -- ban đầu ẩn
+frame.Parent = gui
+
+-- Bo góc cho frame
+local corner = Instance.new("UICorner")
+corner.CornerRadius = UDim.new(0, 15)
+corner.Parent = frame
+
+-- Tiêu đề
+local title = Instance.new("TextLabel")
+title.Text = "LDH-HUB"
+title.Size = UDim2.new(1, 0, 0, 50)
+title.TextScaled = true
+title.BackgroundTransparency = 1
+title.TextColor3 = Color3.fromRGB(255, 255, 255)
+title.Parent = frame
+
+-- Ảnh (logo)
+local image = Instance.new("ImageLabel")
+image.Size = UDim2.new(0, 100, 0, 100)
+image.Position = UDim2.new(0.5, -50, 0, 60)
+image.BackgroundTransparency = 1
+image.Image = "rbxassetid://11234567890" -- thay ID ảnh Roblox
+image.Parent = frame
+
+-- Nút Auto Farm
+local button1 = Instance.new("TextButton")
+button1.Size = UDim2.new(0.8, 0, 0, 50)
+button1.Position = UDim2.new(0.1, 0, 0, 180)
+button1.Text = "Auto Farm (Demo)"
+button1.TextScaled = true
+button1.BackgroundColor3 = Color3.fromRGB(70, 130, 180)
+button1.TextColor3 = Color3.fromRGB(255, 255, 255)
+button1.Parent = frame
+
+local bcorner1 = Instance.new("UICorner")
+bcorner1.CornerRadius = UDim.new(0, 10)
+bcorner1.Parent = button1
+
+button1.MouseButton1Click:Connect(function()
+	print("Auto farm bật (demo)")
+end)
+
+-- Nút Teleport
+local button2 = Instance.new("TextButton")
+button2.Size = UDim2.new(0.8, 0, 0, 50)
+button2.Position = UDim2.new(0.1, 0, 0, 250)
+button2.Text = "Teleport (Demo)"
+button2.TextScaled = true
+button2.BackgroundColor3 = Color3.fromRGB(34, 139, 34)
+button2.TextColor3 = Color3.fromRGB(255, 255, 255)
+button2.Parent = frame
+
+local bcorner2 = Instance.new("UICorner")
+bcorner2.CornerRadius = UDim.new(0, 10)
+bcorner2.Parent = button2
+
+button2.MouseButton1Click:Connect(function()
+	print("Teleport bật (demo)")
+end)
+
+-- Toggle menu bằng phím M
+UserInputService.InputBegan:Connect(function(input, gameProcessed)
+	if gameProcessed then return end
+	if input.KeyCode == Enum.KeyCode.M then
+		frame.Visible = not frame.Visible
+	end
+end)
